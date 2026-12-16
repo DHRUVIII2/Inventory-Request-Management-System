@@ -1,0 +1,1 @@
+org.springframework.boot.env.EnvironmentPostProcessor=com.inventory.request_system.config.DatabaseUrlEnvironmentPostProcessor
