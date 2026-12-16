@@ -11,7 +11,6 @@ A Spring Boot & MongoDB Atlas REST API for managing inventory items and staff in
 - **Critical Business Rule**: Requested quantity must not exceed available inventory stock.
   - Requests exceeding current `availableQuantity` are rejected on creation (`400 Bad Request`).
   - On approval (`POST /api/requests/{id}/approve`), stock is verified and decremented atomically in MongoDB (`409 Conflict` if stock became insufficient).
-- **Interactive API Docs**: Swagger UI is available at `/swagger-ui.html` and OpenAPI spec at `/v3/api-docs`.
 
 ---
 
@@ -21,7 +20,6 @@ A Spring Boot & MongoDB Atlas REST API for managing inventory items and staff in
 - **Framework**: Spring Boot 3.4.3 (`spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-validation`)
 - **Database**: MongoDB Atlas (`spring-boot-starter-data-mongodb`)
 - **Authentication**: Stateless JWT (`io.jsonwebtoken:jjwt` 0.12.6) + BCrypt password hashing
-- **Documentation**: SpringDoc OpenAPI (`springdoc-openapi-starter-webmvc-ui` 2.8.5)
 - **Containerization / Hosting**: Docker (`request-system/Dockerfile`) + Render Blueprint (`render.yaml`)
 
 ---
@@ -32,7 +30,7 @@ A Spring Boot & MongoDB Atlas REST API for managing inventory items and staff in
 Inventory request System/
 ├── request-system/
 │   ├── src/main/java/com/inventory/request_system/
-│   │   ├── config/          # SecurityConfig, MongoConfig, OpenApiConfig, AdminSeedRunner, URI normalization
+│   │   ├── config/          # SecurityConfig, MongoConfig, AdminSeedRunner, URI normalization
 │   │   ├── controller/      # AuthController, HealthController, InventoryController, InventoryRequestController
 │   │   ├── dto/             # Request & response DTOs with Jakarta Bean Validation
 │   │   ├── exception/       # GlobalExceptionHandler & ApiException
@@ -190,7 +188,6 @@ cp .env.example .env
 ```
 Verify the running API:
 - Health check: `http://localhost:8080/api/health`
-- Swagger UI: `http://localhost:8080/swagger-ui.html`
 
 ### 5. Build Executable JAR / Docker Image (Render Ready)
 ```bash
@@ -206,7 +203,6 @@ To deploy later on Render, connect this repository using `render.yaml` and confi
 - **GitHub Repository**: https://github.com/DHRUVIII2/Inventory-Request-Management-System
 - **Live Backend URL (Render)**: https://inventory-request-management-system-tmqo.onrender.com
 - **Health Check Endpoint**: https://inventory-request-management-system-tmqo.onrender.com/api/health
-- **Swagger UI**: https://inventory-request-management-system-tmqo.onrender.com/swagger-ui.html
 - **Database**: MongoDB Atlas (configured via `MONGODB_URI` environment variable)
 
 ### Example Live Requests
