@@ -146,7 +146,7 @@ All protected endpoints require the header: `Authorization: Bearer <JWT_TOKEN>`.
 
 | Variable | Required | Default | Description |
 | --- | :---: | --- | --- |
-| `MONGODB_URI` | Yes | — | MongoDB Atlas connection string (`[TODO: fill in your MongoDB Atlas URI]`) |
+| `MONGODB_URI` | Yes | — | MongoDB Atlas connection string (`mongodb+srv://...`, set in `.env` or Render env vars) |
 | `JWT_SECRET` | Yes | — | Signing secret for JWTs (minimum 32 characters) |
 | `JWT_EXPIRATION` | No | `86400000` | JWT lifetime in milliseconds (24h) |
 | `CORS_ALLOWED_ORIGINS` | No | `http://localhost:5173` | Comma-separated allowed frontend origins |
@@ -162,7 +162,7 @@ All protected endpoints require the header: `Authorization: Bearer <JWT_TOKEN>`.
 ### Prerequisites
 - Java 21+
 - Maven Wrapper (`./mvnw` or `.\mvnw.cmd` included)
-- A MongoDB Atlas cluster (`[TODO: fill in your MongoDB Atlas URI]`)
+- A MongoDB Atlas cluster (with a database user and connection string)
 
 ### 1. Clone the Repository
 ```bash
@@ -201,8 +201,21 @@ To deploy later on Render, connect this repository using `render.yaml` and confi
 
 ---
 
-## Links
+## Live Deployment & Verification
 
 - **GitHub Repository**: https://github.com/DHRUVIII2/Inventory-Request-Management-System
-- **Live Backend URL (Render)**: `[TODO: fill in live Render backend URL]`
-- **MongoDB Atlas URI**: `[TODO: fill in your MongoDB Atlas URI (keep credentials private in .env / Render env vars)]`
+- **Live Backend URL (Render)**: https://inventory-request-management-system-tmqo.onrender.com
+- **Health Check Endpoint**: https://inventory-request-management-system-tmqo.onrender.com/api/health
+- **Swagger UI**: https://inventory-request-management-system-tmqo.onrender.com/swagger-ui.html
+- **Database**: MongoDB Atlas (configured via `MONGODB_URI` environment variable)
+
+### Example Live Requests
+```bash
+# Check API and MongoDB Atlas connectivity
+curl https://inventory-request-management-system-tmqo.onrender.com/api/health
+
+# Register a STAFF user
+curl -X POST https://inventory-request-management-system-tmqo.onrender.com/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Staff User","email":"staff@example.com","password":"Password123!","role":"STAFF"}'
+```
