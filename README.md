@@ -1,6 +1,6 @@
-# Inventory Request Management System — Backend REST API (FSD-06)
+# Inventory Request Management System (FSD-06)
 
-A Spring Boot & MongoDB Atlas REST API for managing inventory items and staff inventory requests with JWT authentication, role-based access control (`STAFF` and `ADMIN`), and strict backend stock-quantity enforcement.
+A full-stack **Inventory Request Management System** built with **Spring Boot**, **MongoDB Atlas**, and **React (Vite)** featuring JWT authentication, role-based access control (`STAFF` and `ADMIN`), real-time inventory stock tracking, and strict backend stock-quantity enforcement.
 
 ---
 
@@ -16,11 +16,10 @@ A Spring Boot & MongoDB Atlas REST API for managing inventory items and staff in
 
 ## Tech Stack
 
-- **Language & Runtime**: Java 21
-- **Framework**: Spring Boot 3.4.3 (`spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-validation`)
+- **Backend**: Java 21, Spring Boot 3.4.3 (`spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-validation`), JJWT (`0.12.6`), BCrypt
 - **Database**: MongoDB Atlas (`spring-boot-starter-data-mongodb`)
-- **Authentication**: Stateless JWT (`io.jsonwebtoken:jjwt` 0.12.6) + BCrypt password hashing
-- **Containerization / Hosting**: Docker (`request-system/Dockerfile`) + Render Blueprint (`render.yaml`)
+- **Frontend**: React 19, Vite 6, React Router DOM 7 (`frontend/`)
+- **Hosting / Deployment**: Render Docker Web Service (`request-system/Dockerfile`, `render.yaml`) + Vercel (`frontend/vercel.json`)
 
 ---
 
@@ -45,6 +44,15 @@ Inventory request System/
 │   ├── Dockerfile           # Multi-stage Docker build for Render
 │   ├── .env.example         # Environment variable template (safe for Git)
 │   └── pom.xml
+├── frontend/                # React + Vite frontend (Vercel ready)
+│   ├── src/
+│   │   ├── api/             # Fetch API client & base URL configuration
+│   │   ├── components/      # Navbar, ProtectedRoute, WakeupBanner
+│   │   ├── context/         # AuthContext (JWT & role session persistence)
+│   │   └── pages/           # LoginPage, RegisterPage, StaffDashboard, AdminDashboard
+│   ├── .env.example         # VITE_API_BASE_URL template
+│   ├── vercel.json          # SPA rewrite rules for Vercel
+│   └── package.json
 ├── render.yaml              # Render Docker Web Service configuration
 └── README.md
 ```
@@ -160,6 +168,7 @@ All protected endpoints require the header: `Authorization: Bearer <JWT_TOKEN>`.
 ### Prerequisites
 - Java 21+
 - Maven Wrapper (`./mvnw` or `.\mvnw.cmd` included)
+- Node.js 20+ and npm (for `frontend/`)
 - A MongoDB Atlas cluster (with a database user and connection string)
 
 ### 1. Clone the Repository
@@ -196,6 +205,19 @@ docker build -t inventory-request-api .
 ```
 To deploy later on Render, connect this repository using `render.yaml` and configure `MONGODB_URI` and `CORS_ALLOWED_ORIGINS` in the Render dashboard.
 
+### 6. Run & Build the Frontend (`frontend/`)
+```bash
+cd ../frontend
+cp .env.example .env   # Windows PowerShell: copy .env.example .env
+npm install
+npm run dev
+```
+- The dev server runs on `http://localhost:5173` and connects to `VITE_API_BASE_URL` (defaulting to `https://inventory-request-management-system-tmqo.onrender.com`).
+- To build for production (or deploy `frontend/` as the Root Directory on Vercel using `vercel.json`):
+```bash
+npm run build
+```
+
 ---
 
 ## Live Deployment & Verification
@@ -203,6 +225,7 @@ To deploy later on Render, connect this repository using `render.yaml` and confi
 - **GitHub Repository**: https://github.com/DHRUVIII2/Inventory-Request-Management-System
 - **Live Backend URL (Render)**: https://inventory-request-management-system-tmqo.onrender.com
 - **Health Check Endpoint**: https://inventory-request-management-system-tmqo.onrender.com/api/health
+- **Live Frontend URL (Vercel)**: `[TODO: fill in live Vercel frontend URL]`
 - **Database**: MongoDB Atlas (configured via `MONGODB_URI` environment variable)
 
 ### Example Live Requests
